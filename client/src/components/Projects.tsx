@@ -3,19 +3,67 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, X } from "lucide-react";
-import { projects } from "@/data/portfolioData";
-import { Project } from "@shared/schema";
+
+type Project = {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  longDescription: string;
+  techStack: string[];
+  image: string;
+  liveUrl?: string;
+  githubUrl?: string;
+};
+
+const projects: Project[] = [
+  {
+    id: 1,
+    title: "Automatic Timetable Generator",
+    category: "Web App",
+    description:
+      "A smart scheduling tool that automatically generates optimized timetables for colleges and schools.",
+    longDescription:
+      "Automatic Timetable Generator is an intelligent web-based application that automates the process of creating academic timetables. It uses advanced algorithms to avoid conflicts, balance faculty workloads, and ensure optimal classroom utilization. Designed for educational institutions aiming for efficient and error-free scheduling.",
+    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
+    image: "https://github.com/alamtufail843-netizen/TufailPhotoGallery/blob/main/automatic%20timetable.jpg?raw=true",
+    liveUrl: "https://example.com/timetable-generator",
+    githubUrl: "https://github.com/yourusername/timetable-generator",
+  },
+  {
+    id: 2,
+    title: "Apna Dukan E-Commerce",
+    category: "E-Commerce",
+    description:
+      "A modern e-commerce platform for seamless online shopping with secure payment integration.",
+    longDescription:
+      "Apna Dukan is a full-stack e-commerce web application offering a smooth shopping experience with features like product search, cart management, user authentication, and online payments. It also includes an admin panel for product and order management.",
+    techStack: ["Next.js", "Firebase", "Stripe API", "Tailwind CSS"],
+    image: "https://github.com/alamtufail843-netizen/TufailPhotoGallery/blob/main/apni%20dukan.jpg?raw=true",
+    liveUrl: "https://example.com/apna-dukan",
+    githubUrl: "https://github.com/yourusername/apna-dukan",
+  },
+  {
+    id: 3,
+    title: "BookNest Library System",
+    category: "Database System",
+    description:
+      "A secure and efficient library management platform with student and admin login.",
+    longDescription:
+      "BookNest Library System is a database-driven web app that provides secure access and management for digital libraries. It supports student registration, book search, borrow tracking, and admin management for books and members. It’s built to streamline library operations with a modern UI and reliable backend.",
+    techStack: ["PHP", "MySQL", "Bootstrap", "JavaScript"],
+    image: "https://github.com/alamtufail843-netizen/TufailPhotoGallery/blob/main/Booknest.jpg?raw=true",
+    liveUrl: "https://example.com/library-login",
+    githubUrl: "https://github.com/yourusername/library-login",
+  },
+];
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (selectedProject) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    document.body.style.overflow = selectedProject ? "hidden" : "auto";
     return () => {
       document.body.style.overflow = "auto";
     };
@@ -28,6 +76,11 @@ export function Projects() {
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
   }, []);
+
+  const handleImgError = (e: React.SyntheticEvent<HTMLImageElement, Event>) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = "/images/projects/placeholder.jpg";
+  };
 
   return (
     <section
@@ -42,7 +95,7 @@ export function Projects() {
             Featured Projects
           </h2>
           <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-            A selection of projects showcasing my expertise in Application development
+            A showcase of my recent development projects
           </p>
         </div>
 
@@ -51,42 +104,38 @@ export function Projects() {
           {projects.map((project, index) => (
             <Card
               key={project.id}
-              className="group overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all duration-300 animate-fade-in-up"
+              className="group overflow-hidden hover:shadow-2xl hover:scale-[1.02] cursor-pointer transition-all duration-500"
               style={{ animationDelay: `${index * 0.1}s` }}
               onClick={() => setSelectedProject(project)}
-              data-testid={`card-project-${project.id}`}
             >
               {/* Project Image */}
               <div className="relative aspect-video overflow-hidden bg-muted">
                 <img
                   src={project.image}
                   alt={project.title}
+                  onError={handleImgError}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <p className="text-sm text-foreground font-medium">Click to see all the details</p>
+                  <div className="absolute bottom-4 left-4 right-4 text-sm text-foreground">
+                    Click to view details
                   </div>
                 </div>
               </div>
 
               <CardContent className="p-6 space-y-4">
-                {/* Category */}
-                <Badge variant="secondary" className="text-xs" data-testid={`badge-category-${project.id}`}>
+                <Badge variant="secondary" className="text-xs">
                   {project.category}
                 </Badge>
 
-                {/* Title & Description */}
-                <div className="space-y-2">
-                  <h3 className="text-xl font-display font-semibold text-foreground" data-testid={`text-title-${project.id}`}>
-                    {project.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2" data-testid={`text-description-${project.id}`}>
-                    {project.description}
-                  </p>
-                </div>
+                <h3 className="text-xl font-semibold text-foreground">
+                  {project.title}
+                </h3>
 
-                {/* Tech Stack */}
+                <p className="text-sm text-muted-foreground line-clamp-2">
+                  {project.description}
+                </p>
+
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.slice(0, 3).map((tech, i) => (
                     <Badge key={i} variant="outline" className="text-xs">
@@ -105,41 +154,36 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Project Modal */}
+      {/* Modal */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-lg animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-lg"
           onClick={() => setSelectedProject(null)}
-          data-testid="modal-project"
         >
           <div
             ref={modalRef}
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-card rounded-xl shadow-2xl animate-scale-in"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-card rounded-2xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="absolute top-4 right-4 z-10 rounded-full"
+              className="absolute top-4 right-4 rounded-full"
               onClick={() => setSelectedProject(null)}
-              data-testid="button-close-modal"
             >
               <X className="h-5 w-5" />
             </Button>
 
-            {/* Modal Content */}
-            <div className="space-y-6 p-6 md:p-8">
-              {/* Image */}
+            <div className="p-6 md:p-8 space-y-6">
               <div className="relative aspect-video rounded-lg overflow-hidden">
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
+                  onError={handleImgError}
                   className="w-full h-full object-cover"
                 />
               </div>
 
-              {/* Title & Category */}
               <div className="space-y-3">
                 <Badge variant="secondary">{selectedProject.category}</Badge>
                 <h3 className="text-3xl md:text-4xl font-display font-bold text-foreground">
@@ -147,12 +191,10 @@ export function Projects() {
                 </h3>
               </div>
 
-              {/* Description */}
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 {selectedProject.longDescription}
               </p>
 
-              {/* Tech Stack */}
               <div className="space-y-3">
                 <h4 className="text-lg font-semibold text-foreground">Technologies Used</h4>
                 <div className="flex flex-wrap gap-2">
@@ -164,10 +206,9 @@ export function Projects() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
               <div className="flex flex-wrap gap-4 pt-4">
                 {selectedProject.liveUrl && (
-                  <Button asChild data-testid="button-view-live">
+                  <Button asChild>
                     <a
                       href={selectedProject.liveUrl}
                       target="_blank"
@@ -180,7 +221,7 @@ export function Projects() {
                   </Button>
                 )}
                 {selectedProject.githubUrl && (
-                  <Button variant="outline" asChild data-testid="button-view-code">
+                  <Button variant="outline" asChild>
                     <a
                       href={selectedProject.githubUrl}
                       target="_blank"

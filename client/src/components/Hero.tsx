@@ -57,7 +57,7 @@ export function Hero({ scrollToSection }: HeroProps) {
                 Hi, I'm
               </p>
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-display font-bold text-foreground leading-none">
-                Mahendra Rasay
+                Tufail Alam
               </h1>
               <div className="h-12 md:h-16 flex items-center">
                 <p className="text-2xl md:text-3xl lg:text-4xl font-display font-semibold text-primary">
@@ -97,7 +97,7 @@ export function Hero({ scrollToSection }: HeroProps) {
             {/* Social Links */}
             <div className="flex gap-4 pt-4">
               <a
-                href="https://github.com/MahendraRasay"
+                href="https://github.com/alamtufail843-netizen"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -107,7 +107,7 @@ export function Hero({ scrollToSection }: HeroProps) {
                 <Github className="h-6 w-6" />
               </a>
               <a
-                href="https://www.linkedin.com/in/mahendra-rasay-9420b3308"
+                href="https://www.linkedin.com/in/tufail-alam-86a903253?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
@@ -117,7 +117,7 @@ export function Hero({ scrollToSection }: HeroProps) {
                 <Linkedin className="h-6 w-6" />
               </a>
               <a
-                href="mailto:mahendra.qrs@gmail.com"
+                href="mailto:alamtufail843@gmail.com"
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Email"
                 data-testid="link-email"

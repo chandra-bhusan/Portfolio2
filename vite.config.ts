@@ -6,17 +6,18 @@ export default defineConfig({
   plugins: [react()],
   root: "client",
   build: {
-    outDir: "../dist"  // <-- output in project root
+    outDir: "../dist",
+    emptyOutDir: true, // prevents warning
   },
   server: {
-    port: 8080
+    port: 8080,
   },
   resolve: {
     alias: [
       {
         find: "@",
-        replacement: "/src"
-      }
-    ]
-  }
+        replacement: path.resolve(__dirname, "client/src"), // ✅ safer alias
+      },
+    ],
+  },
 });

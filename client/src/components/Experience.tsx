@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronDown } from "lucide-react";
-import { experiences } from "@/data/portfolioData";
 import * as Icons from "lucide-react";
 import { LucideIcon } from "lucide-react";
 
@@ -11,6 +10,28 @@ const iconMap: Record<string, LucideIcon> = {
   sparkles: Icons.Sparkles,
   book: Icons.Book,
 };
+
+// ✅ Keep only these two experiences
+const experiences = [
+  {
+    id: "1",
+    role: "Full Stack Developer",
+    company: "Tech Innovations Inc.",
+    period: "Feb 2025 - Present",
+    logo: "rocket",
+    description:
+      "As a Full Stack Developer at Tech Innovations Inc., I work on creating scalable web applications using React, Node.js, and MongoDB. I collaborate with cross-functional teams to design responsive UIs, implement RESTful APIs, and ensure optimal performance for modern web solutions.",
+  },
+  {
+    id: "2",
+    role: "Data Analyst",
+    company: "AS Trade International Ltd.",
+    period: "Dec 2024 - Jan 2025",
+    logo: "briefcase",
+    description:
+      "As a Data Analyst, I focused on cleaning, analyzing, and visualizing large datasets using Python and Power BI. I developed dashboards to help stakeholders make data-driven decisions and contributed to machine learning model evaluation and reporting.",
+  },
+];
 
 export function Experience() {
   const [expandedId, setExpandedId] = useState<string | null>(experiences[0].id);
@@ -41,7 +62,7 @@ export function Experience() {
           <div className="space-y-12">
             {experiences.map((exp, index) => {
               const IconComponent = iconMap[exp.logo || "briefcase"] || Icons.Briefcase;
-              
+
               return (
                 <div
                   key={exp.id}
@@ -64,26 +85,39 @@ export function Experience() {
                   {/* Content card */}
                   <div
                     className={`ml-20 md:ml-0 ${
-                      index % 2 === 0 ? "md:mr-[calc(50%+3rem)]" : "md:ml-[calc(50%+3rem)]"
+                      index % 2 === 0
+                        ? "md:mr-[calc(50%+3rem)]"
+                        : "md:ml-[calc(50%+3rem)]"
                     }`}
                   >
                     <Card
                       className={`hover-elevate active-elevate-2 cursor-pointer transition-all duration-300 ${
                         expandedId === exp.id ? "border-primary" : ""
                       }`}
-                      onClick={() => setExpandedId(expandedId === exp.id ? null : exp.id)}
+                      onClick={() =>
+                        setExpandedId(expandedId === exp.id ? null : exp.id)
+                      }
                     >
                       <CardContent className="p-6 space-y-3">
                         {/* Header */}
                         <div className="flex items-start justify-between gap-4">
                           <div className="space-y-1 flex-1">
-                            <h3 className="text-xl font-display font-semibold text-foreground" data-testid={`text-role-${exp.id}`}>
+                            <h3
+                              className="text-xl font-display font-semibold text-foreground"
+                              data-testid={`text-role-${exp.id}`}
+                            >
                               {exp.role}
                             </h3>
-                            <p className="text-base font-medium text-primary" data-testid={`text-company-${exp.id}`}>
+                            <p
+                              className="text-base font-medium text-primary"
+                              data-testid={`text-company-${exp.id}`}
+                            >
                               {exp.company}
                             </p>
-                            <p className="text-sm text-muted-foreground" data-testid={`text-period-${exp.id}`}>
+                            <p
+                              className="text-sm text-muted-foreground"
+                              data-testid={`text-period-${exp.id}`}
+                            >
                               {exp.period}
                             </p>
                           </div>
@@ -97,10 +131,15 @@ export function Experience() {
                         {/* Expandable description */}
                         <div
                           className={`overflow-hidden transition-all duration-300 ${
-                            expandedId === exp.id ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+                            expandedId === exp.id
+                              ? "max-h-96 opacity-100"
+                              : "max-h-0 opacity-0"
                           }`}
                         >
-                          <p className="text-sm md:text-base text-muted-foreground leading-relaxed pt-2" data-testid={`text-description-${exp.id}`}>
+                          <p
+                            className="text-sm md:text-base text-muted-foreground leading-relaxed pt-2"
+                            data-testid={`text-description-${exp.id}`}
+                          >
                             {exp.description}
                           </p>
                         </div>

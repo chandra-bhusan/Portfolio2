@@ -16,9 +16,9 @@ export function Footer({ scrollToSection }: FooterProps) {
   ];
 
   const socialLinks = [
-    { icon: Github, href: "https://github.com/MahendraRasay", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.cwww.linkedin.com/in/mahendra-rasay-9420b3308om", label: "LinkedIn" },
-    { icon: Mail, href: "mailto:mahendra.qrs@gmail.com", label: "Email" },
+    { icon: Github, href: "https://github.com/alamtufail843-netizen", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/tufail-alam-86a903253?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app", label: "LinkedIn" },
+    { icon: Mail, href: "mailto:alamtufail843@gmail.com", label: "Email" },
   ];
 
   return (
@@ -82,7 +82,7 @@ export function Footer({ scrollToSection }: FooterProps) {
               © {currentYear} Portfolio. All rights reserved.
             </p>
             <p className="text-sm text-muted-foreground flex items-center gap-1">
-              Built By Mahendra <Heart className="h-4 w-4 text-primary fill-current" /> using React
+              Built By Tufail <Heart className="h-4 w-4 text-primary fill-current" /> using React
             </p>
           </div>
         </div>

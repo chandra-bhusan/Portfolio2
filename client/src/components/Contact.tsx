@@ -51,20 +51,20 @@ export function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: "mahendra.qrs@gmail.com",
-      href: "mailto:mahendra.qrs@gmail.com",
+      value: "alamtufail843@gmail.com",
+      href: "mailto:alamtufail843@gmail.com",
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      value: "/in/Mahendra Rasay",
-      href: "https://www.linkedin.com/in/mahendra-rasay-9420b3308",
+      value: "/in/Tufail Alam",
+      href: "https://www.linkedin.com/in/tufail-alam-86a903253?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
     },
     {
       icon: Github,
       label: "GitHub",
-      value: "@MahendraRasay",
-      href: "https://github.com/MahendraRasay",
+      value: "@alamtufail843-netizen",
+      href: "https://github.com/alamtufail843-netizen",
     },
     {
       icon: MapPin,
